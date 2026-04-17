@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VISHAL SURAJPAL GUPTA | ARCHITECT_OS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;900&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Three.js and GSAP Libraries -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+<link rel="stylesheet" href="styles.css">
+
+<script id="tailwind-config">
+    tailwind.config = {
+    darkMode: "class",
+    theme: {
+        extend: {
+        "colors": {
+            "surface-container": "var(--col-surface-container)",
+            "surface-bright": "var(--col-surface-bright)",
+            "primary-fixed": "var(--col-primary-fixed)",
+            "on-tertiary-container": "var(--col-on-tertiary-container)",
+            "secondary": "var(--col-secondary)",
+            "on-secondary-fixed": "var(--col-on-secondary-fixed)",
+            "outline": "var(--col-outline)",
+            "on-tertiary": "var(--col-on-tertiary)",
+            "surface-container-highest": "var(--col-surface-container-highest)",
+            "tertiary": "var(--col-tertiary)",
+            "on-tertiary-fixed-variant": "var(--col-on-tertiary-fixed-variant)",
+            "on-primary-container": "var(--col-on-primary-container)",
+            "secondary-container": "var(--col-secondary-container)",
+            "inverse-primary": "var(--col-inverse-primary)",
+            "on-error": "var(--col-on-error)",
+            "surface-dim": "var(--col-surface-dim)",
+            "outline-variant": "var(--col-outline-variant)",
+            "on-background": "var(--col-on-background)",
+            "secondary-fixed": "var(--col-secondary-fixed)",
+            "tertiary-fixed-dim": "var(--col-tertiary-fixed-dim)",
+            "on-primary-fixed": "var(--col-on-primary-fixed)",
+            "tertiary-fixed": "var(--col-tertiary-fixed)",
+            "surface-container-lowest": "var(--col-surface-container-lowest)",
+            "on-secondary-container": "var(--col-on-secondary-container)",
+            "error": "var(--col-error)",
+            "surface": "var(--col-surface)",
+            "tertiary-container": "var(--col-tertiary-container)",
+            "on-tertiary-fixed": "var(--col-on-tertiary-fixed)",
+            "primary-container": "var(--col-primary-container)",
+            "surface-container-high": "var(--col-surface-container-high)",
+            "on-surface": "var(--col-on-surface)",
+            "on-surface-variant": "var(--col-on-surface-variant)",
+            "background": "var(--col-background)",
+            "primary": "var(--col-primary)",
+            "on-secondary": "var(--col-on-secondary)",
+            "on-primary": "var(--col-on-primary)",
+            "on-error-container": "var(--col-on-error-container)",
+            "surface-tint": "var(--col-surface-tint)",
+            "surface-container-low": "var(--col-surface-container-low)",
+            "secondary-fixed-dim": "var(--col-secondary-fixed-dim)",
+            "surface-variant": "var(--col-surface-variant)",
+            "on-primary-fixed-variant": "var(--col-on-primary-fixed-variant)",
+            "inverse-on-surface": "var(--col-inverse-on-surface)",
+            "primary-fixed-dim": "var(--col-primary-fixed-dim)",
+            "on-secondary-fixed-variant": "var(--col-on-secondary-fixed-variant)",
+            "inverse-surface": "var(--col-inverse-surface)",
+            "error-container": "var(--col-error-container)",
+        },
+        "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+        },
+        "fontFamily": {
+                "headline": ["Space Grotesk"],
+                "body": ["Inter"],
+                "label": ["Space Grotesk"]
+        }
+        },
+    },
+    }
+</script>
+</head>
+<body class="bg-surface text-on-surface selection:bg-primary-container selection:text-on-primary-container overflow-x-hidden">
+<!-- Top Navigation Shell -->
+<nav class="fixed top-0 w-full z-[100] flex justify-between items-center px-6 md:px-12 py-6 bg-surface/80 backdrop-blur-[30px] border-b border-outline/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.5)]">
+<div class="text-xl font-black text-primary tracking-tighter font-['Space_Grotesk'] uppercase drop-shadow-[0_0_8px_rgba(0,240,255,0.4)]">
+        ARCHITECT_OS
+    </div>
+<!-- Desktop Nav -->
+<div class="hidden md:flex items-center gap-8">
+<a class="text-primary scale-105 transition-transform font-['Space_Grotesk'] font-bold tracking-tight uppercase hover:text-primary hover:drop-shadow-[0_0_12px_rgba(0,240,255,0.6)] transition-all" href="#experience">Experience</a>
+<a class="text-on-surface-variant/70 font-medium font-['Space_Grotesk'] tracking-tight uppercase hover:text-primary hover:drop-shadow-[0_0_10px_rgba(0,240,255,0.5)] transition-all" href="#skills">Skills</a>
+<a class="text-on-surface-variant/70 font-medium font-['Space_Grotesk'] tracking-tight uppercase hover:text-primary hover:drop-shadow-[0_0_10px_rgba(0,240,255,0.5)] transition-all" href="#projects">Projects</a>
+<a class="text-on-surface-variant/70 font-medium font-['Space_Grotesk'] tracking-tight uppercase hover:text-primary hover:drop-shadow-[0_0_10px_rgba(0,240,255,0.5)] transition-all" href="#terminal">Terminal</a>
+</div>
+<div class="flex items-center gap-4">
+<button id="theme-toggle" class="p-2 rounded-full hover:bg-surface-container-high transition-colors text-primary">
+<span class="material-symbols-outlined dark-icon">dark_mode</span>
+<span class="material-symbols-outlined light-icon" style="display:none">light_mode</span>
+</button>
+<button class="md:hidden text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</nav>
+
+<!-- Hero Section with Enhanced 3D Concept -->
+<section class="gsap-hero relative h-screen flex flex-col justify-center px-6 md:px-24 overflow-hidden cyber-grid pt-20" id="hero-section">
+<canvas id="hero-canvas"></canvas>
+<!-- Deepened Background Gradient -->
+<div class="absolute inset-0 bg-radial-gradient from-transparent via-surface/40 to-surface pointer-events-none"></div>
+<!-- Background Orbs -->
+<div class="absolute top-1/4 -right-20 w-[600px] h-[600px] bg-primary-container/15 rounded-full blur-[140px] mix-blend-screen mix-blend-multiply-light"></div>
+<div class="absolute bottom-1/4 -left-20 w-[500px] h-[500px] bg-secondary-container/15 rounded-full blur-[120px] mix-blend-screen mix-blend-multiply-light"></div>
+
+<!-- Floating 3D Placeholder Shapes -->
+<div class="absolute right-12 md:right-32 top-1/2 -translate-y-1/2 w-64 md:w-96 h-96 pointer-events-none opacity-60 z-[2]">
+<div class="absolute top-0 right-0 w-32 h-32 glass-panel border border-primary-container/40 rotate-45 animate-float shadow-[0_0_30px_rgba(0,240,255,0.15)] shadow-light" style="animation-delay: 0s;"></div>
+<div class="absolute bottom-10 left-0 w-24 h-24 glass-panel border border-secondary-container/40 -rotate-12 animate-float shadow-[0_0_30px_rgba(182,0,248,0.15)] shadow-light" style="animation-delay: 2s;"></div>
+<div class="absolute top-1/2 left-1/2 w-48 h-48 border-[1.5px] border-primary-container/40 rounded-full animate-float" style="animation-delay: 1s;"></div>
+</div>
+
+<div class="relative z-10 space-y-6 max-w-5xl hero-inner">
+<div class="flex items-center gap-3">
+<span class="w-12 h-[2px] bg-primary shadow-[0_0_10px_var(--col-primary)]"></span>
+<span class="font-label text-xs tracking-[0.4em] text-primary-container font-bold uppercase">System Link: Active</span>
+</div>
+<div class="space-y-2">
+<h1 class="text-6xl md:text-9xl font-headline font-black tracking-tighter leading-none text-on-surface drop-shadow-2xl">
+                VISHAL <br/>
+<span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-container via-white to-secondary-container drop-shadow-[0_0_20px_rgba(0,240,255,0.3)]">SURAJPAL GUPTA</span>
+</h1>
+<p class="text-xl md:text-2xl font-headline font-medium text-primary tracking-widest uppercase flex items-center gap-4">
+<span class="opacity-40">//</span> Full Stack Architect <span class="opacity-40">//</span> Creative Engineering
+            </p>
+</div>
+<div class="pt-10 flex flex-col md:flex-row gap-6 relative z-20">
+<button class="bg-gradient-to-br from-primary to-secondary-container text-on-primary font-headline font-black px-12 py-5 rounded-lg holographic-glow hover:scale-[1.05] transition-colors flex items-center justify-center gap-3 active:scale-95 group shadow-lg">
+                DEPLOY_PROJECT.SH
+                <span class="material-symbols-outlined group-hover:rotate-45 transition-transform">rocket_launch</span>
+</button>
+<button class="bg-surface/50 border border-outline/30 text-on-surface font-headline font-bold px-10 py-5 rounded-lg hover:bg-surface-container-high transition-colors backdrop-blur-md shadow-sm">
+                CORE_RESUME.EXE
+            </button>
+</div>
+</div>
+<div class="absolute bottom-12 left-1/2 -translate-x-1/2 animate-bounce opacity-60 z-10 text-primary">
+<span class="material-symbols-outlined text-4xl">keyboard_double_arrow_down</span>
+</div>
+</section>
+
+<!-- Experience Section -->
+<section class="gsap-panel py-32 px-6 md:px-24 bg-surface-container-lowest border-t border-outline/10" id="experience">
+<div class="max-w-7xl mx-auto">
+<div class="mb-20 panel-head">
+<h2 class="text-4xl md:text-6xl font-headline font-black tracking-tighter mb-4 text-on-surface">EXPERIENCE_LOG</h2>
+<div class="w-24 h-1 bg-primary-container shadow-[0_0_10px_var(--col-primary-container)]"></div>
+</div>
+<div class="relative space-y-12 panel-body">
+<!-- Timeline Line -->
+<div class="absolute left-0 md:left-1/2 top-0 bottom-0 w-[1px] bg-gradient-to-b from-primary-container via-secondary-container to-transparent opacity-50"></div>
+<!-- Role 1 -->
+<div class="relative flex flex-col md:flex-row items-center justify-between gap-8 md:gap-24 group">
+<div class="w-full md:w-1/2 md:text-right">
+<div class="glass-panel p-8 rounded-xl border border-outline/10 hover:border-primary-container/40 transition-colors shadow-sm">
+<span class="font-label text-xs text-primary mb-2 block font-bold">2022 — PRESENT</span>
+<h3 class="text-2xl font-headline font-bold mb-2 text-on-surface">Senior Full Stack Architect</h3>
+<p class="text-on-surface-variant font-body mb-4">Leading digital transformation initiatives for high-growth startups in Mumbai. Specialized in building scalable microservices and real-time distributed systems.</p>
+<div class="flex flex-wrap gap-2 md:justify-end">
+<span class="px-3 py-1 bg-surface-variant text-[10px] font-label rounded-full text-on-surface-variant">KUBERNETES</span>
+<span class="px-3 py-1 bg-surface-variant text-[10px] font-label rounded-full text-on-surface-variant">REDIS</span>
+<span class="px-3 py-1 bg-surface-variant text-[10px] font-label rounded-full text-on-surface-variant">NODE.JS</span>
+</div>
+</div>
+</div>
+<div class="absolute left-0 md:left-1/2 -translate-x-1/2 w-4 h-4 bg-primary-container rounded-full ring-8 ring-primary-container/20 shadow-[0_0_15px_var(--col-primary-container)]"></div>
+<div class="hidden md:block w-1/2"></div>
+</div>
+<!-- Role 2 -->
+<div class="relative flex flex-col md:flex-row items-center justify-between gap-8 md:gap-24 group">
+<div class="hidden md:block w-1/2"></div>
+<div class="absolute left-0 md:left-1/2 -translate-x-1/2 w-4 h-4 bg-secondary-container rounded-full ring-8 ring-secondary-container/20 shadow-[0_0_15px_var(--col-secondary-container)]"></div>
+<div class="w-full md:w-1/2">
+<div class="glass-panel p-8 rounded-xl border border-outline/10 hover:border-secondary-container/40 transition-colors shadow-sm">
+<span class="font-label text-xs text-secondary mb-2 block font-bold">2020 — 2022</span>
+<h3 class="text-2xl font-headline font-bold mb-2 text-on-surface">MERN Lead Developer</h3>
+<p class="text-on-surface-variant font-body mb-4">Architected fintech dashboard solutions. Implemented complex WebSocket layers for low-latency market data streaming and visualization.</p>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-surface-variant text-[10px] font-label rounded-full text-on-surface-variant">MONGODB</span>
+<span class="px-3 py-1 bg-surface-variant text-[10px] font-label rounded-full text-on-surface-variant">REACT</span>
+<span class="px-3 py-1 bg-surface-variant text-[10px] font-label rounded-full text-on-surface-variant">WEBSOCKETS</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Skills Section -->
+<section class="gsap-panel py-32 px-6 md:px-24 bg-surface" id="skills">
+<div class="max-w-7xl mx-auto">
+<div class="mb-20 text-center panel-head">
+<h2 class="text-4xl md:text-6xl font-headline font-black tracking-tighter mb-4 uppercase text-on-surface">Tech_Stack</h2>
+<p class="text-on-surface-variant font-body max-w-xl mx-auto">Proprietary skill-set optimized for high-performance architectural design and seamless user experiences.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4 panel-body">
+<div class="md:col-span-2 md:row-span-2 glass-panel p-10 rounded-2xl flex flex-col justify-between border border-primary-container/10 hover:border-primary-container/40 transition-colors group shadow-sm">
+<div>
+<span class="material-symbols-outlined text-4xl text-primary-container mb-6 drop-shadow-[0_0_10px_var(--col-primary-container)]">layers</span>
+<h3 class="text-3xl font-headline font-bold mb-4 text-on-surface">Frontend Mastery</h3>
+<p class="text-on-surface-variant">Building immersive UIs using React, Next.js, and Tailwind. Obsessed with framerate and spatial interactions.</p>
+</div>
+<div class="flex flex-wrap gap-3 mt-8">
+<div class="px-4 py-2 bg-surface-container-high rounded-lg text-xs font-label border border-outline/10">NEXT.JS 14</div>
+<div class="px-4 py-2 bg-surface-container-high rounded-lg text-xs font-label border border-outline/10">THREE.JS</div>
+<div class="px-4 py-2 bg-surface-container-high rounded-lg text-xs font-label border border-outline/10">GSAP</div>
+</div>
+</div>
+<div class="glass-panel p-8 rounded-2xl border border-outline/10 hover:border-secondary/40 transition-colors shadow-sm">
+<span class="material-symbols-outlined text-3xl text-secondary mb-4">terminal</span>
+<h4 class="text-xl font-headline font-bold mb-2 text-on-surface">Back-end</h4>
+<p class="text-sm text-on-surface-variant">Node.js, Express, GoLang</p>
+</div>
+<div class="glass-panel p-8 rounded-2xl border border-outline/10 hover:border-outline/30 transition-colors shadow-sm">
+<span class="material-symbols-outlined text-3xl text-on-surface-variant mb-4">database</span>
+<h4 class="text-xl font-headline font-bold mb-2 text-on-surface">Databases</h4>
+<p class="text-sm text-on-surface-variant">PostgreSQL, Mongo, Redis</p>
+</div>
+<div class="md:col-span-2 glass-panel p-8 rounded-2xl border border-outline/10 hover:border-outline/30 transition-colors flex items-center justify-between shadow-sm">
+<div>
+<h4 class="text-xl font-headline font-bold mb-1 text-on-surface">Infrastructure</h4>
+<p class="text-sm text-on-surface-variant">AWS, Docker, CI/CD Pipelines</p>
+</div>
+<span class="material-symbols-outlined text-4xl text-on-surface-variant/30">cloud_done</span>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Projects Section -->
+<section class="gsap-panel py-32 px-6 md:px-24 bg-surface-container-low border-y border-outline/10" id="projects">
+<div class="max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-8 panel-head">
+<div>
+<h2 class="text-4xl md:text-6xl font-headline font-black tracking-tighter mb-4 uppercase text-on-surface">Project_Gallery</h2>
+<div class="w-24 h-1 bg-secondary-container shadow-[0_0_10px_var(--col-secondary-container)]"></div>
+</div>
+<p class="text-on-surface-variant max-w-sm">Curated collection of architectural solutions and experimental prototypes.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12 panel-body">
+<!-- Project 1 -->
+<div class="group relative bg-surface-container-lowest rounded-3xl overflow-hidden border border-outline/10 hover:border-primary-container/30 transition-colors duration-500 shadow-xl">
+<div class="aspect-video relative overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-70 group-hover:opacity-100" data-alt="futuristic digital dashboard" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBratKrV0q1h99UHQOGUKwBvp73vMwqbWa6g68kBc574mlEIUrSJou7xplDg7KFjXMwE9mmcV1Abt7jGgAt_2jh4WP-tyv4zlV9ZMWjPS8TAdaLEoql2CT8voDbYnVtitVNJc7yq99WGhiUaaH_O0X3074XUdtDXpZu5ggChp759ej_qvy938W2BUobqKozPyupd7-vXs1Iaz1tT8WX33uKXaQ4GP1GSemcLNbIENBk6WpcsqFliRIPNVhwMFmEtQahZ3-rc3JwzU0"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest to-transparent"></div>
+</div>
+<div class="p-8 relative -mt-12">
+<div class="bg-primary-container text-on-primary-container text-[10px] font-black px-3 py-1 rounded w-fit mb-4 tracking-tighter shadow-[0_0_10px_var(--col-primary-container)]">FINTECH_OS</div>
+<h3 class="text-3xl font-headline font-bold mb-4 text-on-surface">Nexus Exchange</h3>
+<p class="text-on-surface-variant mb-6 font-body text-sm leading-relaxed">A high-performance crypto trading engine with sub-100ms latency. Real-time order books powered by low-level socket optimization and distributed state.</p>
+<div class="flex items-center gap-6">
+<a class="text-primary font-label text-xs tracking-widest flex items-center gap-2 hover:gap-4 transition-colors" href="#">
+                            VIEW_PROJECT <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Project 2 -->
+<div class="group relative bg-surface-container-lowest rounded-3xl overflow-hidden border border-outline/10 hover:border-secondary-container/30 transition-colors duration-500 shadow-xl">
+<div class="aspect-video relative overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-70 group-hover:opacity-100" data-alt="abstract orbital satellite" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmYdB5VOQjIJm01UMCQiiKT8a6-MJQgAg191nkkN2FaroGo_A5gykSXBhIV7zrxpvaXdxqNh5TTymJp_qduTp-iOO9yOOMY6hsMPo9TY5ZGgKCIS47ROJQOMNzus7pqlthJJMenMahu7bD5JpNL28-vrhW-rjHlfwNEGrZc0LYl6ZcBCK0MDq7aNWKNbgNzmXi8YLTNIj0D1ZJ-qZ0iG3e6zhVBDjQ09286LG92bMYLyfjtAP4PwgYV5KD_6z2OVojg0WQ8QRxVwU"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest to-transparent"></div>
+</div>
+<div class="p-8 relative -mt-12">
+<div class="bg-secondary-container text-on-secondary-container text-[10px] font-black px-3 py-1 rounded w-fit mb-4 tracking-tighter shadow-[0_0_10px_var(--col-secondary-container)]">SMART_SOCIETY</div>
+<h3 class="text-3xl font-headline font-bold mb-4 text-on-surface">Civic Pulse</h3>
+<p class="text-on-surface-variant mb-6 font-body text-sm leading-relaxed">Urban management platform using IoT sensors to visualize city health. Built for Mumbai's tech-hubs with interactive 3D map projections.</p>
+<div class="flex items-center gap-6">
+<a class="text-secondary font-label text-xs tracking-widest flex items-center gap-2 hover:gap-4 transition-colors" href="#">
+                            VIEW_PROJECT <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Contact Section (Terminal Style) -->
+<section class="gsap-panel py-32 px-6 md:px-24 bg-surface" id="terminal">
+<div class="max-w-4xl mx-auto panel-body">
+<div class="bg-surface-container-lowest rounded-2xl border border-outline-variant/30 overflow-hidden shadow-2xl">
+<!-- Terminal Header -->
+<div class="bg-surface-container px-6 py-3 flex items-center justify-between border-b border-outline/10">
+<div class="flex gap-2">
+<div class="w-3 h-3 rounded-full bg-error"></div>
+<div class="w-3 h-3 rounded-full bg-yellow-400"></div>
+<div class="w-3 h-3 rounded-full bg-green-500"></div>
+</div>
+<div class="text-[10px] font-mono text-on-surface-variant tracking-widest font-bold">vishal_v1.0.4.sh</div>
+<div class="w-10"></div>
+</div>
+<!-- Terminal Body -->
+<div class="p-8 md:p-12 font-mono text-sm">
+<div class="mb-8">
+<p class="text-primary-container mb-2">$ sudo initiate_contact --channel=secure</p>
+<p class="text-on-surface-variant">Establishing encrypted link with VISHAL_SURAJPAL_GUPTA...</p>
+<p class="text-secondary font-bold">READY TO RECEIVE DATA_STREAM</p>
+</div>
+<form class="space-y-8">
+<div class="space-y-2">
+<label class="text-[10px] text-primary-container font-black uppercase tracking-tighter">_SENDER_NAME</label>
+<input class="w-full bg-transparent border-0 border-b border-outline-variant/20 focus:border-primary-container focus:ring-0 text-on-surface placeholder:text-surface-bright" placeholder="Your identity..." type="text"/>
+</div>
+<div class="space-y-2">
+<label class="text-[10px] text-primary-container font-black uppercase tracking-tighter">_SENDER_MAIL</label>
+<input class="w-full bg-transparent border-0 border-b border-outline-variant/20 focus:border-primary-container focus:ring-0 text-on-surface placeholder:text-surface-bright" placeholder="Address for response..." type="email"/>
+</div>
+<div class="space-y-2">
+<label class="text-[10px] text-primary-container font-black uppercase tracking-tighter">_MESSAGE_PAYLOAD</label>
+<textarea class="w-full bg-transparent border-0 border-b border-outline-variant/20 focus:border-primary-container focus:ring-0 text-on-surface placeholder:text-surface-bright resize-none" placeholder="Enter objective or project details..." rows="4"></textarea>
+</div>
+<div class="pt-6">
+<button class="group flex items-center gap-4 text-primary-container hover:text-primary transition-colors" type="submit">
+<span class="font-headline font-black text-xl tracking-tighter">TRANSMIT_SIGNAL</span>
+<span class="material-symbols-outlined group-hover:translate-x-2 transition-transform">send</span>
+</button>
+</div>
+</form>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Footer -->
+<footer class="w-full py-16 px-6 md:px-12 flex flex-col md:flex-row justify-between items-center gap-8 border-t border-outline/10 bg-surface-container-lowest">
+<div class="font-mono text-[10px] tracking-[0.2em] text-on-surface-variant uppercase">
+        ©2024_HOLOGRAPHIC_ARCHITECT. SYS_STATUS: OPTIMAL
+    </div>
+<div class="flex gap-10">
+<a class="text-on-surface-variant font-mono text-[10px] tracking-[0.2em] hover:text-primary-container transition-colors hover:translate-x-1 duration-300" href="#">GITHUB</a>
+<a class="text-on-surface-variant font-mono text-[10px] tracking-[0.2em] hover:text-primary-container transition-colors hover:translate-x-1 duration-300" href="#">LINKEDIN</a>
+<a class="text-on-surface-variant font-mono text-[10px] tracking-[0.2em] hover:text-primary-container transition-colors hover:translate-x-1 duration-300" href="#">SOURCE</a>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-primary-container animate-pulse shadow-[0_0_8px_var(--col-primary-container)]"></div>
+<span class="font-mono text-[10px] text-primary-container uppercase font-bold">Live Server Core</span>
+</div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+:root {
+  --col-surface-container: #f1f3f4;
+  --col-surface-bright: #ffffff;
+  --col-primary-fixed: #009ea9;
+  --col-on-tertiary-container: #47464c;
+  --col-secondary: #9c27b0;
+  --col-on-secondary-fixed: #ffffff;
+  --col-outline: #707879;
+  --col-on-tertiary: #ffffff;
+  --col-surface-container-highest: #e1e3e4;
+  --col-tertiary: #303036;
+  --col-on-tertiary-fixed-variant: #47464c;
+  --col-on-primary-container: #00363a;
+  --col-secondary-container: #74009f;
+  --col-inverse-primary: #00dbe9;
+  --col-on-error: #ffffff;
+  --col-surface-dim: #dedede;
+  --col-outline-variant: #bfc8ca;
+  --col-on-background: #1b1b1b;
+  --col-secondary-fixed: #74009f;
+  --col-tertiary-fixed-dim: #47464c;
+  --col-on-primary-fixed: #ffffff;
+  --col-tertiary-fixed: #1b1b20;
+  --col-surface-container-lowest: #ffffff;
+  --col-on-secondary-container: #ffffff;
+  --col-error: #ba1a1a;
+  --col-surface: #f9fbfb;
+  --col-tertiary-container: #e4e1e9;
+  --col-on-tertiary-fixed: #ffffff;
+  --col-primary-container: #006970;
+  --col-surface-container-high: #e7e9e9;
+  --col-on-surface: #1b1b1b;
+  --col-on-surface-variant: #3f484a;
+  --col-background: #f9fbfb;
+  --col-primary: #006970;
+  --col-on-secondary: #ffffff;
+  --col-on-primary: #ffffff;
+  --col-on-error-container: #410002;
+  --col-surface-tint: #006970;
+  --col-surface-container-low: #f7f9f9;
+  --col-secondary-fixed-dim: #9c27b0;
+  --col-surface-variant: #dae4e5;
+  --col-on-primary-fixed-variant: #ffffff;
+  --col-inverse-on-surface: #f1f0ef;
+  --col-primary-fixed-dim: #006970;
+  --col-on-secondary-fixed-variant: #ffffff;
+  --col-inverse-surface: #313030;
+  --col-error-container: #ffdad6;
+}
+
+.dark {
+  --col-surface-container: #201f1f;
+  --col-surface-bright: #3a3939;
+  --col-primary-fixed: #7df4ff;
+  --col-on-tertiary-container: #5f5e64;
+  --col-secondary: #ebb2ff;
+  --col-on-secondary-fixed: #320047;
+  --col-outline: #849495;
+  --col-on-tertiary: #303036;
+  --col-surface-container-highest: #353534;
+  --col-tertiary: #f8f4fc;
+  --col-on-tertiary-fixed-variant: #47464c;
+  --col-on-primary-container: #006970;
+  --col-secondary-container: #b600f8;
+  --col-inverse-primary: #006970;
+  --col-on-error: #690005;
+  --col-surface-dim: #0a0a0a;
+  --col-outline-variant: #3b494b;
+  --col-on-background: #e5e2e1;
+  --col-secondary-fixed: #f8d8ff;
+  --col-tertiary-fixed-dim: #c8c5cd;
+  --col-on-primary-fixed: #002022;
+  --col-tertiary-fixed: #e4e1e9;
+  --col-surface-container-lowest: #050505;
+  --col-on-secondary-container: #fff6fc;
+  --col-error: #ffb4ab;
+  --col-surface: #080808;
+  --col-tertiary-container: #dbd8e0;
+  --col-on-tertiary-fixed: #1b1b20;
+  --col-primary-container: #00f0ff;
+  --col-surface-container-high: #2a2a2a;
+  --col-on-surface: #e5e2e1;
+  --col-on-surface-variant: #b9cacb;
+  --col-background: #080808;
+  --col-primary: #dbfcff;
+  --col-on-secondary: #520072;
+  --col-on-primary: #00363a;
+  --col-on-error-container: #ffdad6;
+  --col-surface-tint: #00dbe9;
+  --col-surface-container-low: #151515;
+  --col-secondary-fixed-dim: #ebb2ff;
+  --col-surface-variant: #353534;
+  --col-on-primary-fixed-variant: #004f54;
+  --col-inverse-on-surface: #313030;
+  --col-primary-fixed-dim: #00dbe9;
+  --col-on-secondary-fixed-variant: #74009f;
+  --col-inverse-surface: #e5e2e1;
+  --col-error-container: #93000a;
+}
+
+body { font-family: 'Inter', sans-serif; cursor: crosshair; }
+.font-headline { font-family: 'Space Grotesk', sans-serif; }
+
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.tonal-transition-from-surface-to-transparent {
+    background: linear-gradient(to bottom, var(--col-surface) 0%, rgba(8,8,8,0.8) 50%, transparent 100%);
+}
+
+.cyber-grid {
+    background-image: linear-gradient(rgba(0, 240, 255, 0.05) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
+    background-size: 50px 50px;
+}
+.light .cyber-grid {
+    background-image: linear-gradient(rgba(0, 105, 112, 0.05) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(0, 105, 112, 0.05) 1px, transparent 1px);
+}
+
+.glass-panel {
+    background: rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+.light .glass-panel {
+    background: rgba(255, 255, 255, 0.4);
+}
+
+.holographic-glow {
+    box-shadow: 0 0 30px rgba(0, 240, 255, 0.4), 0 0 60px rgba(182, 0, 248, 0.2);
+}
+.light .holographic-glow {
+    box-shadow: 0 10px 30px rgba(0, 105, 112, 0.15);
+}
+
+@keyframes float {
+    0% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-30px) rotate(8deg); }
+    100% { transform: translateY(0px) rotate(0deg); }
+}
+
+.animate-float {
+    animation: float 8s ease-in-out infinite;
+}
+.light .animate-float {
+    animation: float 6s ease-in-out infinite;
+}
+
+#hero-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
